@@ -1,0 +1,29 @@
+# C++ / CMake build artifacts
+core/build/
+build/
+*.o
+*.a
+*.so
+*.dylib
+Testing/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

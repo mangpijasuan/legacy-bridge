@@ -1,0 +1,123 @@
+{
+  "schema_version": "v1",
+  "fixture": "data/samples/telemetry_v1.dat",
+  "fixture_bytes": 218,
+  "fixture_sha256": "ef65595ab904d11eabaa7145305ddfe6aedd42eefa02e75b9fef7cd742228195",
+  "nominal_record_bytes": 44,
+  "weight_scale": 2,
+  "summary": {
+    "total_records": 5,
+    "accepted": 2,
+    "quarantined": 3
+  },
+  "records": [
+    {
+      "line_number": 1,
+      "file_byte_offset": 0,
+      "raw_length": 44,
+      "terminator": "CRLF",
+      "status": "OK",
+      "fields": {
+        "record_type": "TEL",
+        "tracking_id": "TRK-0419",
+        "date": "2026-12-14",
+        "time": "08:45:12",
+        "weight_scaled": 14251,
+        "weight_scale": 2,
+        "unit": "KGS",
+        "hub": "ORD01",
+        "sequence": 1
+      },
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "line_number": 2,
+      "file_byte_offset": 46,
+      "raw_length": 44,
+      "terminator": "LF",
+      "status": "OK",
+      "fields": {
+        "record_type": "TEL",
+        "tracking_id": "TRK-7",
+        "date": "2026-12-14",
+        "time": "08:46:03",
+        "weight_scaled": -900,
+        "weight_scale": 2,
+        "unit": "LBS",
+        "hub": "DFW12",
+        "sequence": 2
+      },
+      "warnings": [
+        {
+          "code": "NEGATIVE_WEIGHT",
+          "field": "weight",
+          "byte_offset": 31
+        }
+      ],
+      "errors": []
+    },
+    {
+      "line_number": 3,
+      "file_byte_offset": 91,
+      "raw_length": 44,
+      "terminator": "CRLF",
+      "status": "QUARANTINE",
+      "raw_hex": "54454c54524b2d3034323032303236313231343038343735353030333132304c4b47534c4100303430303033",
+      "fields": null,
+      "warnings": [
+        {
+          "code": "NEGATIVE_WEIGHT",
+          "field": "weight",
+          "byte_offset": 31
+        }
+      ],
+      "errors": [
+        {
+          "code": "INVALID_HUB",
+          "field": "hub",
+          "byte_offset": 37
+        }
+      ]
+    },
+    {
+      "line_number": 4,
+      "file_byte_offset": 137,
+      "raw_length": 36,
+      "terminator": "LF",
+      "status": "QUARANTINE",
+      "raw_hex": "54454c54524b2d3034323132303236313231343038343931303030303530307b4b475353",
+      "fields": null,
+      "warnings": [],
+      "errors": [
+        {
+          "code": "RECORD_TRUNCATED",
+          "field": null,
+          "byte_offset": 36
+        }
+      ]
+    },
+    {
+      "line_number": 5,
+      "file_byte_offset": 174,
+      "raw_length": 44,
+      "terminator": "EOF",
+      "status": "QUARANTINE",
+      "raw_hex": "54454c54524b2d3034323232303236303233303039303030313030303231305a4b47534a464b303230303035",
+      "fields": null,
+      "warnings": [],
+      "errors": [
+        {
+          "code": "INVALID_DATE",
+          "field": "date",
+          "byte_offset": 11
+        },
+        {
+          "code": "INVALID_OVERPUNCH",
+          "field": "weight",
+          "byte_offset": 31
+        }
+      ]
+    }
+  ]
+}

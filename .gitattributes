@@ -1,0 +1,5 @@
+# Preserve raw bytes in legacy flat-file fixtures and golden baselines.
+# Git must never normalize CRLF/LF or treat embedded NUL bytes as text diffs.
+data/samples/** -text binary
+data/golden/*.bin -text binary
+data/golden/*.json text eol=lf
